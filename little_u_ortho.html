@@ -1,84 +1,672 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小宇宙牙醫診所｜矯正畢業紀念頁示範</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小宇宙牙醫診所｜矯正畢業紀念頁</title>
 <style>
-:root{--ink:#554b55;--muted:#887d83;--mauve:#8d7c8c;--gold:#ad9678;--cream:#faf7f2;--paper:#fffdf9;--line:#e9e1e4;--lav:#f1ebf0}
-*{box-sizing:border-box}body{margin:0;background:#f2eff1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:999px;padding:11px 17px;background:var(--mauve);color:white;font-weight:600}button.secondary{background:#eee8ed;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--mauve);border:1px solid #cfc1ce}
-.top{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:45px;object-fit:contain}.brand small{display:block;letter-spacing:.12em;font-size:9px;color:var(--muted)}.brand b{font-size:14px;letter-spacing:.08em}
-.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{font-size:13px;padding:9px 14px}
-.wrap{max-width:1120px;margin:24px auto;padding:0 16px}.notice{background:#f4eef3;border:1px solid #e4d9e3;color:#756775;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.65;margin-bottom:18px}
-.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 28px #4b35400b}.admin-grid{display:grid;grid-template-columns: minmax(280px,.9fr) minmax(320px,1.1fr);gap:18px}
-h1,h2,h3,p{margin-top:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}.sub{color:var(--muted);font-size:13px;line-height:1.7}.field{margin:14px 0}.field label{display:block;font-size:13px;color:#6f626c;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #e3dce2;background:#fffdfd;border-radius:11px;padding:11px 12px;color:var(--ink)}.field input[type=file]{font-size:12px}.field textarea{min-height:74px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview-shell{background:var(--cream);border-radius:18px;overflow:hidden;border:1px solid #eee7df}.preview-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee7df}.preview-head img{width:54px;height:50px;object-fit:contain}.preview-content{max-width:620px;margin:auto;padding:22px 18px}.section{padding:25px 0;border-bottom:1px solid #eae1d8;text-align:center}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.hero-title{font-size:29px;line-height:1.4;margin:12px 0;color:#554b40}.quote{font-size:14px;color:#897d6d;line-height:2;margin:4px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:13px;background:#eee7e1}.photo.wide{aspect-ratio:5/4}.photo-placeholder{width:100%;aspect-ratio:4/5;border-radius:13px;background:linear-gradient(145deg,#eee8ed,#f5eee5);display:flex;align-items:center;justify-content:center;text-align:center;color:#9b8d97;font-size:12px;padding:12px}.wide-placeholder{aspect-ratio:5/4}.label{font-size:11px;letter-spacing:.12em;color:var(--gold);margin-top:8px}.days{font-size:40px;font-weight:700;letter-spacing:-.03em;color:#554b40;margin:8px 0}.smile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.closing{background:#f1ebf0;padding:24px 15px;border-radius:16px;margin-top:20px}.footer{text-align:center;padding:25px 10px;color:#9a8996;font-size:11px;letter-spacing:.1em}
-#patientView{display:none}.qrrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#faf7f2;border-radius:16px;padding:15px;margin-top:15px}.qrbox{width:118px;height:118px;background:white;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:8px}.qrbox img{width:100%;height:100%;object-fit:contain}.pill{display:inline-block;background:#f1ebf0;color:#796b78;border-radius:999px;padding:5px 10px;font-size:11px}
-@media(max-width:760px){.admin-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{flex:1}.wrap{margin:14px auto}.panel{padding:17px}.hero-title{font-size:25px}}
+  :root {
+    --ink: #554b55;
+    --muted: #887d83;
+    --mauve: #8d7c8c;
+    --gold: #ad9678;
+    --cream: #faf7f2;
+    --paper: #fffdf9;
+    --line: #e6ded6;
+    --bg: #f2eff1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+    line-height: 1.6;
+  }
+  button, input, textarea { font: inherit; }
+  button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 18px;
+    background: var(--mauve);
+    color: #fff;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  button:hover { opacity: 0.9; }
+  button:active { transform: scale(0.98); }
+  button.secondary {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  button.gold {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  /* 頂部導覽列 */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand svg {
+    width: 48px;
+    height: 45px;
+    flex-shrink: 0;
+  }
+  .brand small {
+    display: block;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .brand b {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+  .nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav button {
+    font-size: 13px;
+    padding: 8px 15px;
+  }
+
+  /* 版面容器 */
+  .wrap {
+    max-width: 1140px;
+    margin: 24px auto;
+    padding: 0 16px 48px;
+  }
+  .notice {
+    background: #f4eef3;
+    border: 1px solid #e4d9e3;
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .admin-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 28px rgba(85, 75, 85, 0.05);
+  }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: 24px; margin-bottom: 6px; }
+  h2 { font-size: 20px; margin-bottom: 6px; }
+  h3 { font-size: 16px; margin-bottom: 8px; }
+  .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  /* 表單樣式 */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .field input[type="text"],
+  .field input[type="date"],
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .upload-item {
+    border: 1px dashed var(--mauve);
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .upload-item label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .upload-item input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  /* 匯出提示框 */
+  .export-box {
+    margin-top: 20px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .export-box p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* 患者紀念頁卡片樣式（預覽與獨立患者端共用） */
+  .patient-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(85, 75, 85, 0.08);
+  }
+  .hero-banner {
+    background: linear-gradient(135deg, #f6eff4 0%, #faf5ee 100%);
+    padding: 28px 22px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-banner .title-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .hero-banner h2 {
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-body {
+    padding: 22px;
+  }
+  .wish-box {
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    white-space: pre-line;
+  }
+
+  /* 對比切換器 */
+  .compare-section {
+    margin-bottom: 22px;
+  }
+  .compare-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .compare-tabs button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+  .compare-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photo-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #eee9ec;
+  }
+  .photo-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 6px;
+    color: var(--muted);
+  }
+  .grad-photo {
+    margin-top: 14px;
+  }
+  .grad-photo img {
+    aspect-ratio: 16 / 10;
+  }
+  .card-footer {
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--cream);
+  }
+
+  /* 檢視切換控制 */
+  #patientView { display: none; }
+  .patient-only-wrap {
+    max-width: 540px;
+    margin: 20px auto;
+    padding: 0 14px 40px;
+  }
+
+  @media (max-width: 820px) {
+    .admin-grid { grid-template-columns: 1fr; }
+    .row2, .upload-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<header class="top">
- <div class="brand"><svg xmlns="http://w3.org" viewBox="0 0 280 190" style="width:48px;height:45px;object-fit:contain;flex-shrink:0" aria-label="小宇宙牙醫診所 Logo"><g fill="none" stroke="#766876" stroke-width="9" stroke-linecap="butt"><circle cx="132" cy="96" r="76" /><line x1="12" y1="96" x2="246" y2="96" /><circle cx="248" cy="40" r="18" /></g></svg><div><small>LITTLE U DENTAL OFFICE</small><b>小宇宙牙醫診所</b></div></div>
- <div class="nav"><button id="adminTab" onclick="showAdmin()">診所管理端</button><button class="secondary" id="patientTab" onclick="showPatient()">患者紀念頁預覽</button></div>
+
+<!-- 頂部導覽列 -->
+<header class="top" id="mainHeader">
+  <div class="brand">
+    <!-- 透明去背向量 SVG Logo -->
+    <svg xmlns="http://w3.org" viewBox="0 0 280 190" aria-label="小宇宙牙醫診所 Logo">
+      <g fill="none" stroke="#766876" stroke-width="10" stroke-linecap="butt">
+        <circle cx="132" cy="96" r="76" />
+        <line x1="12" y1="96" x2="246" y2="96" />
+        <circle cx="248" cy="40" r="18" />
+      </g>
+    </svg>
+    <div>
+      <small>LITTLE U DENTAL OFFICE</small>
+      <b>小宇宙牙醫診所</b>
+    </div>
+  </div>
+  <div class="nav" id="topNav">
+    <button id="adminTab" onclick="showAdmin()">診所管理端</button>
+    <button class="secondary" id="patientTab" onclick="showPatient()">患者紀念頁預覽</button>
+  </div>
 </header>
-<main class="wrap">
-<div class="notice">示範版｜目前使用虛構患者資料與示意照片。這是可操作的前端原型，資料只保留在目前瀏覽器工作階段；尚未連接雲端資料庫，也不會真的發布患者專屬網址。</div>
-<section id="adminView">
- <div class="admin-grid">
-  <div class="panel">
-   <span class="pill">診所管理端 DEMO</span><h1 style="margin:12px 0 5px">建立畢業紀念頁</h1><p class="sub">輸入示範資料，右側會即時更新患者頁面。可上傳照片預覽。</p>
-   <div class="field"><label>患者稱呼（示範資料）</label><input id="patientName" value="親愛的你"></div>
-   <div class="two">
-    <div class="field"><label>矯正開始日期</label><input id="startDate" type="date" value="2024-03-15"></div>
-    <div class="field"><label>矯正完成日期</label><input id="endDate" type="date" value="2026-12-23"></div>
-   </div>
-   <div class="field"><label>畢業祝福（可自行修改）</label><textarea id="wish">願未來的每一天，你都能自在、自信地展露笑容。</textarea></div>
-   <h3 style="margin:20px 0 8px">照片上傳</h3>
-   <p class="sub">可用自己的示範照片替換預設佔位圖；照片不會上傳到網路。</p>
-   <div class="field"><label>矯正前口內照</label><input type="file" accept="image/*" data-target="mouthBefore"></div>
-   <div class="field"><label>矯正後口內照</label><input type="file" accept="image/*" data-target="mouthAfter"></div>
-   <div class="field"><label>矯正前笑容照</label><input type="file" accept="image/*" data-target="smileBefore"></div>
-   <div class="field"><label>矯正後笑容照</label><input type="file" accept="image/*" data-target="smileAfter"></div>
-   <div class="field"><label>畢業形象照</label><input type="file" accept="image/*" data-target="portrait"></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button onclick="showPatient()">預覽患者紀念頁</button><button class="secondary" onclick="resetDemo()">還原示範資料</button></div>
-   <div class="qrrow"><div class="qrbox"><div id="qrFallback" style="font-size:10px;text-align:center;color:#887d83">QR<br>DEMO</div></div><div style="flex:1;min-width:180px"><b>專屬 QR Code（展示示意）</b><p class="sub" style="margin:5px 0">正式版會在網站部署後，為每位患者產生可掃描的專屬連結。現在先展示版面與流程。</p><span class="pill">尚未連接正式網址</span></div></div>
+
+<!-- 1. 診所管理端 -->
+<main class="wrap" id="adminView">
+  <div class="notice">
+    <b>免雲端離線版｜</b>所有資料與照片皆在瀏覽器本機處理，不會上傳至任何外部伺服器。填寫完成後，可直接點擊「下載患者專屬紀念頁」產生獨立 HTML 檔案並透過 LINE 傳送給患者。
   </div>
-  <div class="panel">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">即時頁面預覽</h2><span class="pill">手機版樣式</span></div>
-   <p class="sub" style="margin:7px 0 15px">以下為患者掃描 QR Code 後的頁面示意。</p>
-   <div id="previewMount"></div>
+
+  <div class="admin-grid">
+    <!-- 左側表單區 -->
+    <section class="panel">
+      <span class="badge">診所管理端</span>
+      <h1>建立畢業紀念頁</h1>
+      <p class="sub">輸入患者資料並選取照片，右側會即時更新預覽效果。</p>
+
+      <div class="field">
+        <label for="inName">患者稱呼</label>
+        <input type="text" id="inName" value="親愛的你" oninput="syncPreview()">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="inStart">矯正開始日期</label>
+          <input type="date" id="inStart" value="2024-03-15" oninput="syncPreview()">
+        </div>
+        <div class="field">
+          <label for="inEnd">矯正完成日期</label>
+          <input type="date" id="inEnd" value="2026-12-23" oninput="syncPreview()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inWish">畢業祝福（可自行修改）</label>
+        <textarea id="inWish" rows="3" oninput="syncPreview()">願未來的每一天，你都能自在、自信地展露笑容。恭喜完成矯正旅程！</textarea>
+      </div>
+
+      <h3>照片上傳（自動壓縮優化）</h3>
+      <p class="sub" style="margin-bottom:10px;">選擇照片後系統會自動縮小體積，方便透過 LINE 傳送給患者。</p>
+
+      <div class="upload-grid">
+        <div class="upload-item">
+          <label for="fileOralBefore">1. 矯正前口內照</label>
+          <input type="file" id="fileOralBefore" accept="image/*" onchange="handlePhoto(this, 'oralBefore')">
+        </div>
+        <div class="upload-item">
+          <label for="fileOralAfter">2. 矯正後口內照</label>
+          <input type="file" id="fileOralAfter" accept="image/*" onchange="handlePhoto(this, 'oralAfter')">
+        </div>
+        <div class="upload-item">
+          <label for="fileSmileBefore">3. 矯正前笑容照</label>
+          <input type="file" id="fileSmileBefore" accept="image/*" onchange="handlePhoto(this, 'smileBefore')">
+        </div>
+        <div class="upload-item">
+          <label for="fileSmileAfter">4. 矯正後笑容照</label>
+          <input type="file" id="fileSmileAfter" accept="image/*" onchange="handlePhoto(this, 'smileAfter')">
+        </div>
+        <div class="upload-item" style="grid-column: 1 / -1;">
+          <label for="fileGrad">5. 畢業形象照（封面合照）</label>
+          <input type="file" id="fileGrad" accept="image/*" onchange="handlePhoto(this, 'grad')">
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button onclick="showPatient()">全螢幕預覽患者頁</button>
+        <button class="secondary" onclick="resetDemo()">還原預設資料</button>
+      </div>
+
+      <!-- 方案一：匯出獨立 HTML 區塊 -->
+      <div class="export-box">
+        <h3>交付給患者（免雲端方案）</h3>
+        <p>點擊下方按鈕，將把上述文字與 5 張照片打包成單一獨立網頁檔，直接透過診所官方 LINE 傳給患者即可永久開啟。</p>
+        <button class="gold" style="width:100%;" onclick="downloadPatientHTML()">下載患者專屬紀念頁 (.html)</button>
+      </div>
+    </section>
+
+    <!-- 右側即時預覽區 -->
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">即時頁面預覽</h2>
+        <span class="badge" style="margin:0;">手機版樣式</span>
+      </div>
+      <div id="previewMount"></div>
+    </section>
   </div>
- </div>
-</section>
-<section id="patientView">
- <div class="panel" style="max-width:720px;margin:auto">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><div><span class="pill">患者端 DEMO</span><h1 style="margin:10px 0 3px">專屬畢業紀念頁</h1><p class="sub" style="margin:0">模擬患者手機開啟後的完整瀏覽體驗。</p></div><button class="secondary" onclick="showAdmin()">返回管理端</button></div>
-  <div id="patientMount"></div>
- </div>
-</section>
+</main>
+
+<!-- 2. 患者紀念頁全螢幕檢視 -->
+<main class="patient-only-wrap" id="patientView">
+  <div id="patientTopAction" style="text-align:center;margin-bottom:14px;">
+    <button class="secondary" onclick="showAdmin()">← 返回管理端編輯</button>
+  </div>
+  <div id="fullPatientMount"></div>
+</main>
+
+<script>
+// 預設 SVG 佔位圖生成器
+function makePlaceholder(label, bg, fg) {
+  const svg = `<svg xmlns="http://w3.org" width="800" height="600" viewBox="0 0 800 600">
+    <rect width="800" height="600" fill="${bg}"/>
+    <circle cx="400" cy="260" r="56" fill="none" stroke="${fg}" stroke-width="6" opacity="0.5"/>
+    <line x1="315" y1="260" x2="485" y2="260" stroke="${fg}" stroke-width="6" opacity="0.5"/>
+    <circle cx="486" cy="218" r="13" fill="none" stroke="${fg}" stroke-width="6" opacity="0.5"/>
+    <text x="400" y="365" font-family="sans-serif" font-size="28" fill="${fg}" text-anchor="middle" font-weight="bold">${label}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const defaultPhotos = {
+  oralBefore: makePlaceholder('矯正前口內照（示意）', '#ece6ea', '#766876'),
+  oralAfter: makePlaceholder('矯正後口內照（示意）', '#e8efe9', '#556b5d'),
+  smileBefore: makePlaceholder('矯正前笑容照（示意）', '#ece6ea', '#766876'),
+  smileAfter: makePlaceholder('矯正後笑容照（示意）', '#f5eee4', '#8c7355'),
+  grad: makePlaceholder('畢業形象照（示意）', '#f2e9ef', '#766876')
+};
+
+let currentPhotos = { ...defaultPhotos };
+let activeTab = 'smile'; // 'smile' 或 'oral'
+
+// 自動壓縮上傳照片，避免 HTML 檔案過大
+function handlePhoto(input, key) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const maxW = 1000;
+      let w = img.width;
+      let h = img.height;
+      if (w > maxW) {
+        h = Math.round(h * (maxW / w));
+        w = maxW;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      currentPhotos[key] = canvas.toDataURL('image/jpeg', 0.82);
+      syncPreview();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// 計算矯正天數
+function calcDays(startStr, endStr) {
+  if (!startStr || !endStr) return '';
+  const s = new Date(startStr);
+  const e = new Date(endStr);
+  const diff = Math.round((e - s) / (1000 * 60 * 60 * 24));
+  return diff > 0 ? `（共 ${diff} 天旅程）` : '';
+}
+
+// 產生患者紀念卡片 HTML 結構
+function buildCardHTML() {
+  const name = document.getElementById('inName').value.trim() || '親愛的你';
+  const start = document.getElementById('inStart').value;
+  const end = document.getElementById('inEnd').value;
+  const wish = document.getElementById('inWish').value;
+  const daysText = calcDays(start, end);
+
+  const pairHTML = activeTab === 'smile'
+    ? `<div class="compare-pair">
+         <div class="photo-card"><img src="${currentPhotos.smileBefore}" alt="矯正前笑容"><span>矯正前笑容</span></div>
+         <div class="photo-card"><img src="${currentPhotos.smileAfter}" alt="矯正後笑容"><span>矯正後笑容</span></div>
+       </div>`
+    : `<div class="compare-pair">
+         <div class="photo-card"><img src="${currentPhotos.oralBefore}" alt="矯正前口內"><span>矯正前口內</span></div>
+         <div class="photo-card"><img src="${currentPhotos.oralAfter}" alt="矯正後口內"><span>矯正後口內</span></div>
+       </div>`;
+
+  return `
+    <article class="patient-card">
+      <div class="hero-banner">
+        <div class="title-tag">ORTHODONTIC GRADUATION</div>
+        <h2>${escapeHTML(name)}，畢業快樂！</h2>
+        <div class="date-pill">
+          <span>${start} → ${end}</span>
+          <b>${daysText}</b>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="wish-box">${escapeHTML(wish)}</div>
+
+        <div class="compare-section">
+          <h3>蛻變紀錄對比</h3>
+          <div class="compare-tabs">
+            <button class="${activeTab === 'smile' ? '' : 'secondary'}" onclick="switchCompare('smile')">笑容變化對比</button>
+            <button class="${activeTab === 'oral' ? '' : 'secondary'}" onclick="switchCompare('oral')">齒列口內對比</button>
+          </div>
+          ${pairHTML}
+        </div>
+
+        <div class="photo-card grad-photo">
+          <img src="${currentPhotos.grad}" alt="畢業形象照">
+          <span>專屬畢業紀念留影</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        小宇宙牙醫診所 LITTLE U DENTAL OFFICE<br>
+        感謝信任，願你的每個微笑都閃閃發光
+      </div>
+    </article>
+  `;
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function switchCompare(tab) {
+  activeTab = tab;
+  syncPreview();
+}
+
+function syncPreview() {
+  const html = buildCardHTML();
+  document.getElementById('previewMount').innerHTML = html;
+  document.getElementById('fullPatientMount').innerHTML = html;
+}
+
+function showAdmin() {
+  document.getElementById('adminView').style.display = 'block';
+  document.getElementById('patientView').style.display = 'none';
+  document.getElementById('adminTab').classList.remove('secondary');
+  document.getElementById('patientTab').classList.add('secondary');
+}
+
+function showPatient() {
+  syncPreview();
+  document.getElementById('adminView').style.display = 'none';
+  document.getElementById('patientView').style.display = 'block';
+  document.getElementById('adminTab').classList.add('secondary');
+  document.getElementById('patientTab').classList.remove('secondary');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetDemo() {
+  document.getElementById('inName').value = '親愛的你';
+  document.getElementById('inStart').value = '2024-03-15';
+  document.getElementById('inEnd').value = '2026-12-23';
+  document.getElementById('inWish').value = '願未來的每一天，你都能自在、自信地展露笑容。恭喜完成矯正旅程！';
+  currentPhotos = { ...defaultPhotos };
+  document.querySelectorAll('input[type="file"]').forEach(el => el.value = '');
+  syncPreview();
+}
+
+// 方案一核心功能：產生並下載給患者開啟的獨立 HTML 檔案
+function downloadPatientHTML() {
+  const patientName = (document.getElementById('inName').value.trim() || '患者').replace(/[\\/:*?"<>|]/g, '_');
+  const styleContent = document.querySelector('style').innerHTML;
+  const headerHTML = document.querySelector('.brand').outerHTML;
+  const dataPayload = JSON.stringify({
+    name: document.getElementById('inName').value.trim() || '親愛的你',
+    start: document.getElementById('inStart').value,
+    end: document.getElementById('inEnd').value,
+    wish: document.getElementById('inWish').value,
+    photos: currentPhotos
+  });
+
+  const standaloneHTML = `<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHTML(patientName)}｜小宇宙牙醫診所 矯正畢業紀念頁</title>
+<style>${styleContent}</style>
+</head>
+<body>
+<header class="top" style="justify-content:center;">${headerHTML}</header>
+<main class="patient-only-wrap" style="display:block;">
+  <div id="mount"></div>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const defaults={patientName:"親愛的你",startDate:"2024-03-15",endDate:"2026-12-23",wish:"願未來的每一天，你都能自在、自信地展露笑容。"};
-const photos={mouthBefore:null,mouthAfter:null,smileBefore:null,smileAfter:null,portrait:null};
-function calcDays(a,b){if(!a||!b)return 0;let d=Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000);return Math.max(0,d)}
-function fmt(d){if(!d)return "—";let [y,m,day]=d.split("-");return `${y}.${m}.${day}`}
-function placeholder(key,wide=false){let labels={mouthBefore:"矯正前口內照",mouthAfter:"矯正後口內照",smileBefore:"矯正前笑容照",smileAfter:"矯正後笑容照",portrait:"畢業形象照"};return photos[key]?`<img class="photo ${wide?"wide":""}" src="${photos[key]}" alt="${labels[key]}">`:`<div class="photo-placeholder ${wide?"wide-placeholder":""}">${labels[key]}<br><br>示範照片位置</div>`}
-function page(){let name=$("patientName").value||"親愛的你",days=calcDays($("startDate").value,$("endDate").value),wish=$("wish").value||defaults.wish;
-return `<div class="preview-shell"><div class="preview-head"><img src="data:image/jpeg;base64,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" alt="診所 Logo"><div style="text-align:right;font-size:10px;letter-spacing:.12em;color:#9a8996">YOUR SMILE STORY<br><b style="font-size:12px;color:#786c76">LITTLE U DENTAL</b></div></div><div class="preview-content">
-<div class="section"><div class="eyebrow">A SPECIAL DAY FOR YOU</div><div class="hero-title">嘿！${name}，恭喜你畢業了 ♡</div><p class="quote">這是屬於你的矯正紀念日。</p><div style="height:1px;width:38px;background:#bda987;margin:16px auto"></div><p class="quote">還記得剛開始矯正的那一天嗎？</p><p class="quote">從第一次諮詢、每一次回診，</p><p class="quote">到今天終於完成這段旅程。</p><p class="quote">一路上的每個小小改變，都值得被記住。</p><div class="eyebrow" style="margin-top:18px">SCROLL TO EXPLORE ↓</div></div>
-<div class="section"><div class="eyebrow">THE TRANSFORMATION</div><h2>看見一路走來的改變</h2><p class="quote">從最初到現在，每個細節都是努力的成果。</p><div class="compare">${placeholder("mouthBefore",true)}${placeholder("mouthAfter",true)}</div><div class="compare" style="margin-top:-5px"><div class="label">BEFORE · 矯正前</div><div class="label">AFTER · 矯正後</div></div><p class="quote">每一次調整、每一次等待，</p><p class="quote">都慢慢累積成今天的模樣。</p></div>
-<div class="section"><div class="eyebrow">YOUR JOURNEY</div><h2>這段旅程的紀錄</h2><p class="quote">一起收藏這段專屬於你的時光。</p><div style="display:flex;justify-content:space-between;text-align:left;margin:22px 0"><div><div class="eyebrow">START</div><b>${fmt($("startDate").value)}</b><div class="sub">矯正開始</div></div><div style="text-align:right"><div class="eyebrow">FINISH</div><b>${fmt($("endDate").value)}</b><div class="sub">矯正完成</div></div></div><div style="height:1px;background:#e9e1d8"></div><div class="days">${days.toLocaleString("en-US")} 天</div><div class="eyebrow">DAYS OF YOUR JOURNEY</div></div>
-<div class="section" style="background:#f1ebf0;border-radius:15px;padding:22px 12px"><div class="eyebrow">A NEW YOU</div><h2>一起看看，現在的你</h2><p class="quote">同一個笑容，不同的美好時刻。</p><div class="smile"><div>${placeholder("smileBefore")}<div class="label">BEFORE</div><div class="sub">矯正前</div></div><div>${placeholder("smileAfter")}<div class="label">AFTER</div><div class="sub">矯正後</div></div></div><div style="margin-top:18px"><b>每個笑容，都有自己的故事。</b><p class="quote">而這一次，換你帶著全新的笑容，迎接更多美好。</p></div></div>
-<div class="section" style="border:0"><div class="eyebrow">THE BEST IS YET TO COME</div><h2>接下來，盡情展露笑容吧！</h2>${placeholder("portrait",true)}<h2 style="margin-top:22px">Thank you for smiling with us.</h2><p class="quote">${wish}</p><div class="hero-title" style="font-size:21px;color:#a58c69">Keep Smiling ♡</div><div class="footer">LITTLE U DENTAL OFFICE<br>小宇宙牙醫診所</div></div>
-</div></div>`}
-function render(){let markup=page();$("previewMount").innerHTML=markup;$("patientMount").innerHTML=markup}
-function showAdmin(){$("adminView").style.display="block";$("patientView").style.display="none";$("adminTab").className="";$("patientTab").className="secondary";window.scrollTo(0,0)}
-function showPatient(){$("adminView").style.display="none";$("patientView").style.display="block";$("adminTab").className="secondary";$("patientTab").className="";render();window.scrollTo(0,0)}
-function resetDemo(){Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);Object.keys(photos).forEach(k=>photos[k]=null);document.querySelectorAll('input[type=file]').forEach(x=>x.value="");render()}
-["patientName","startDate","endDate","wish"].forEach(k=>$(k).addEventListener("input",render));
-document.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener("change",e=>{let f=e.target.files[0],key=e.target.dataset.target;if(f){let r=new FileReader();r.onload=()=>{photos[key]=r.result;render()};r.readAsDataURL(f)}}));
-render();showAdmin();
+const DATA = ${dataPayload};
+let tab = 'smile';
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function days(a,b){if(!a||!b)return'';const d=Math.round((new Date(b)-new Date(a))/864e5);return d>0?'（共 '+d+' 天旅程）':'';}
+function render(){
+  const pair = tab === 'smile'
+    ? '<div class="compare-pair"><div class="photo-card"><img src="'+DATA.photos.smileBefore+'"><span>矯正前笑容</span></div><div class="photo-card"><img src="'+DATA.photos.smileAfter+'"><span>矯正後笑容</span></div></div>'
+    : '<div class="compare-pair"><div class="photo-card"><img src="'+DATA.photos.oralBefore+'"><span>矯正前口內</span></div><div class="photo-card"><img src="'+DATA.photos.oralAfter+'"><span>矯正後口內</span></div></div>';
+  document.getElementById('mount').innerHTML =
+    '<article class="patient-card">' +
+      '<div class="hero-banner"><div class="title-tag">ORTHODONTIC GRADUATION</div><h2>'+esc(DATA.name)+'，畢業快樂！</h2><div class="date-pill"><span>'+DATA.start+' → '+DATA.end+'</span><b>'+days(DATA.start,DATA.end)+'</b></div></div>' +
+      '<div class="card-body">' +
+        '<div class="wish-box">'+esc(DATA.wish)+'</div>' +
+        '<div class="compare-section"><h3>蛻變紀錄對比</h3><div class="compare-tabs"><button class="'+(tab==='smile'?'':'secondary')+'" onclick="setTab(\\'smile\\')">笑容變化對比</button><button class="'+(tab==='oral'?'':'secondary')+'" onclick="setTab(\\'oral\\')">齒列口內對比</button></div>'+pair+'</div>' +
+        '<div class="photo-card grad-photo"><img src="'+DATA.photos.grad+'"><span>專屬畢業紀念留影</span></div>' +
+      '</div>' +
+      '<div class="card-footer">小宇宙牙醫診所 LITTLE U DENTAL OFFICE<br>感謝信任，願你的每個微笑都閃閃發光</div>' +
+    '</article>';
+}
+function setTab(t){tab=t;render();}
+render();
+<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([standaloneHTML], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${patientName}_矯正畢業紀念頁.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// 初始化畫面
+syncPreview();
 </script>
-</body></html>
+</body>
+</html>
