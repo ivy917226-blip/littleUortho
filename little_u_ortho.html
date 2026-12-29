@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小宇宙牙醫診所｜矯正畢業紀念頁</title>
-<script src="https://cloudflare.com"></script>
-<script>if(typeof html2canvas==="undefined"){document.write('<script src="https://jsdelivr.net"><\/script>')}</script>
 <style>
 :root{--ink:#554b55;--muted:#887d83;--mauve:#8d7c8c;--gold:#ad9678;--cream:#faf7f2;--paper:#fffdf9;--line:#e9e1e4;--lav:#f1ebf0}
 *{box-sizing:border-box}body{margin:0;background:#f2eff1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
@@ -88,43 +86,323 @@ function render(){let markup=page();$("previewMount").innerHTML=markup;$("patien
 function showAdmin(){$("adminView").style.display="block";$("patientView").style.display="none";$("adminTab").className="";$("patientTab").className="secondary";window.scrollTo(0,0)}
 function showPatient(){$("adminView").style.display="none";$("patientView").style.display="block";$("adminTab").className="secondary";$("patientTab").className="";render();window.scrollTo(0,0)}
 function resetDemo(){Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);Object.keys(photos).forEach(k=>photos[k]=null);document.querySelectorAll('input[type=file]').forEach(x=>x.value="");render()}
-function compressImage(file,cb){let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let maxW=1000,w=img.width,h=img.height;if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.85))};img.src=e.target.result};r.readAsDataURL(file)}
+function compressImage(file,cb){let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let maxW=1200,w=img.width,h=img.height;if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.88))};img.src=e.target.result};r.readAsDataURL(file)}
 
+function loadImg(src){
+  return new Promise(res=>{
+    if(!src)return res(null);
+    let img=new Image();
+    img.onload=()=>res(img);
+    img.onerror=()=>res(null);
+    img.src=src;
+  });
+}
+
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function drawCoverPhoto(ctx,img,x,y,w,h,r,label){
+  ctx.save();
+  roundRectPath(ctx,x,y,w,h,r);
+  ctx.clip();
+  if(img){
+    let ir=img.width/img.height,br=w/h,sx=0,sy=0,sw=img.width,sh=img.height;
+    if(ir>br){sw=img.height*br;sx=(img.width-sw)/2}
+    else{sh=img.width/br;sy=(img.height-sh)/2}
+    ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+  }else{
+    let g=ctx.createLinearGradient(x,y,x+w,y+h);
+    g.addColorStop(0,"#eee8ed");g.addColorStop(1,"#f5eee5");
+    ctx.fillStyle=g;
+    ctx.fillRect(x,y,w,h);
+    ctx.fillStyle="#9b8d97";
+    ctx.font="500 22px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(label,x+w/2,y+h/2-16);
+    ctx.fillText("示範照片位置",x+w/2,y+h/2+18);
+  }
+  ctx.restore();
+}
+
+function wrapLines(ctx,text,maxW){
+  let out=[];
+  String(text).split("\n").forEach(para=>{
+    if(!para){out.push("");return}
+    let line="";
+    for(let ch of para){
+      if(ctx.measureText(line+ch).width>maxW && line){
+        out.push(line);
+        line=ch;
+      }else{
+        line+=ch;
+      }
+    }
+    if(line)out.push(line);
+  });
+  return out;
+}
+
+// 100% 原生高畫質長圖繪製（免外部套件）
 async function downloadPatientPNG(){
-  if(typeof html2canvas==="undefined"){alert("截圖元件載入中，請確認網路連線後再試一次！");return}
   let btn=$("btnExportPng");
   let origText=btn.textContent;
   btn.disabled=true;
   btn.textContent="正在產生高畫質長圖，請稍候...";
 
-  let staging=document.createElement("div");
-  staging.style.cssText="position:fixed;left:-9999px;top:0;width:480px;background:#faf7f2;z-index:-1;";
-  staging.innerHTML=page();
-  let shell=staging.querySelector(".preview-shell");
-  if(shell){shell.style.borderRadius="0";shell.style.border="none";}
-  document.body.appendChild(staging);
-
   try{
-    await new Promise(r=>setTimeout(r,150));
-    let canvas=await html2canvas(staging,{
-      scale:2,
-      useCORS:true,
-      backgroundColor:"#faf7f2",
-      logging:false
+    let rawName=($("patientName").value||"親愛的你").trim();
+    let startFmt=fmt($("startDate").value);
+    let endFmt=fmt($("endDate").value);
+    let daysStr=calcDays($("startDate").value,$("endDate").value).toLocaleString("en-US")+" 天";
+    let wishText=($("wish").value||defaults.wish).trim();
+
+    let [imgBefore,imgAfter,imgPortrait]=await Promise.all([
+      loadImg(photos.smileBefore),
+      loadImg(photos.smileAfter),
+      loadImg(photos.portrait)
+    ]);
+
+    let W=900;
+    let tmp=document.createElement("canvas").getContext("2d");
+    tmp.font="400 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    let wishLines=wrapLines(tmp,wishText,W-140);
+    let H=2420+wishLines.length*44;
+
+    let canvas=document.createElement("canvas");
+    canvas.width=W;
+    canvas.height=H;
+    let ctx=canvas.getContext("2d");
+
+    // 整體背景
+    ctx.fillStyle="#faf7f2";
+    ctx.fillRect(0,0,W,H);
+
+    // 頂部 Logo 與診所字樣
+    ctx.save();
+    ctx.translate(48,32);
+    ctx.scale(0.36,0.36);
+    ctx.strokeStyle="#766876";
+    ctx.lineWidth=11;
+    ctx.beginPath();ctx.arc(132,96,76,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(12,96);ctx.lineTo(246,96);ctx.stroke();
+    ctx.beginPath();ctx.arc(248,40,18,0,Math.PI*2);ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign="right";
+    ctx.fillStyle="#9a8996";
+    ctx.font="600 17px -apple-system,sans-serif";
+    ctx.fillText("YOUR SMILE STORY",W-48,58);
+    ctx.fillStyle="#786c76";
+    ctx.font="700 21px -apple-system,sans-serif";
+    ctx.fillText("LITTLE U DENTAL",W-48,86);
+
+    ctx.strokeStyle="#eee7df";
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(0,124);ctx.lineTo(W,124);ctx.stroke();
+
+    // 第一段：開場祝賀
+    let y=188;
+    ctx.textAlign="center";
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("A SPECIAL DAY FOR YOU",W/2,y);
+
+    y+=62;
+    ctx.fillStyle="#554b40";
+    ctx.font="700 46px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    let titleLines=wrapLines(ctx,`嘿！${rawName}，恭喜你畢業了 ♡`,W-100);
+    titleLines.forEach((l,i)=>{ctx.fillText(l,W/2,y+i*58)});
+    y+=(titleLines.length-1)*58+46;
+
+    ctx.fillStyle="#897d6d";
+    ctx.font="400 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("這是屬於你的矯正紀念日。",W/2,y);
+
+    y+=32;
+    ctx.strokeStyle="#bda987";
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(W/2-34,y);ctx.lineTo(W/2+34,y);ctx.stroke();
+
+    y+=48;
+    ["還記得剛開始矯正的那一天嗎？","從第一次諮詢、每一次回診，","到今天終於完成這段旅程。","一路上的每個小小改變，都值得被記住。"].forEach(line=>{
+      ctx.fillText(line,W/2,y);
+      y+=46;
     });
-    let rawName=($("patientName").value||"患者").trim();
+
+    y+=16;
+    ctx.strokeStyle="#eae1d8";
+    ctx.beginPath();ctx.moveTo(56,y);ctx.lineTo(W-56,y);ctx.stroke();
+
+    // 第二段：天數紀錄
+    y+=62;
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("YOUR JOURNEY",W/2,y);
+
+    y+=48;
+    ctx.fillStyle="#554b55";
+    ctx.font="700 36px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("這段旅程的紀錄",W/2,y);
+
+    y+=42;
+    ctx.fillStyle="#897d6d";
+    ctx.font="400 24px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("一起收藏這段專屬於你的時光。",W/2,y);
+
+    y+=58;
+    ctx.textAlign="left";
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 17px -apple-system,sans-serif";
+    ctx.fillText("START",64,y);
+    ctx.fillStyle="#554b55";
+    ctx.font="700 28px -apple-system,sans-serif";
+    ctx.fillText(startFmt,64,y+36);
+    ctx.fillStyle="#887d83";
+    ctx.font="400 22px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("矯正開始",64,y+68);
+
+    ctx.textAlign="right";
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 17px -apple-system,sans-serif";
+    ctx.fillText("FINISH",W-64,y);
+    ctx.fillStyle="#554b55";
+    ctx.font="700 28px -apple-system,sans-serif";
+    ctx.fillText(endFmt,W-64,y+36);
+    ctx.fillStyle="#887d83";
+    ctx.font="400 22px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("矯正完成",W-64,y+68);
+
+    y+=96;
+    ctx.strokeStyle="#e9e1d8";
+    ctx.beginPath();ctx.moveTo(56,y);ctx.lineTo(W-56,y);ctx.stroke();
+
+    y+=82;
+    ctx.textAlign="center";
+    ctx.fillStyle="#554b40";
+    ctx.font="700 68px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText(daysStr,W/2,y);
+
+    y+=40;
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("DAYS OF YOUR JOURNEY",W/2,y);
+
+    // 第三段：笑容對比卡片
+    y+=48;
+    let cardH=820;
+    ctx.fillStyle="#f1ebf0";
+    roundRectPath(ctx,44,y,W-88,cardH,26);
+    ctx.fill();
+
+    let cy=y+54;
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("A NEW YOU",W/2,cy);
+
+    cy+=46;
+    ctx.fillStyle="#554b55";
+    ctx.font="700 36px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("一起看看，現在的你",W/2,cy);
+
+    cy+=40;
+    ctx.fillStyle="#897d6d";
+    ctx.font="400 24px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("同一個笑容，不同的美好時刻。",W/2,cy);
+
+    cy+=34;
+    let gap=20,pw=(W-88-48-gap)/2,ph=Math.round(pw*1.25);
+    let lx=68,rx=lx+pw+gap;
+    drawCoverPhoto(ctx,imgBefore,lx,cy,pw,ph,20,"矯正前笑容照");
+    drawCoverPhoto(ctx,imgAfter,rx,cy,pw,ph,20,"矯正後笑容照");
+
+    cy+=ph+32;
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("BEFORE",lx+pw/2,cy);
+    ctx.fillText("AFTER",rx+pw/2,cy);
+
+    cy+=30;
+    ctx.fillStyle="#887d83";
+    ctx.font="400 22px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("矯正前",lx+pw/2,cy);
+    ctx.fillText("矯正後",rx+pw/2,cy);
+
+    cy+=54;
+    ctx.fillStyle="#554b55";
+    ctx.font="700 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("每個笑容，都有自己的故事。",W/2,cy);
+
+    cy+=40;
+    ctx.fillStyle="#897d6d";
+    ctx.font="400 23px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("而這一次，換你帶著全新的笑容，迎接更多美好。",W/2,cy);
+
+    // 第四段：畢業形象照與結尾祝福
+    y+=cardH+66;
+    ctx.fillStyle="#ad9678";
+    ctx.font="700 18px -apple-system,sans-serif";
+    ctx.fillText("THE BEST IS YET TO COME",W/2,y);
+
+    y+=46;
+    ctx.fillStyle="#554b55";
+    ctx.font="700 36px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    ctx.fillText("接下來，盡情展露笑容吧！",W/2,y);
+
+    y+=32;
+    let gw=W-112,gh=Math.round(gw*0.75);
+    drawCoverPhoto(ctx,imgPortrait,56,y,gw,gh,22,"畢業形象照");
+
+    y+=gh+64;
+    ctx.fillStyle="#554b55";
+    ctx.font="700 34px -apple-system,sans-serif";
+    ctx.fillText("Thank you for smiling with us.",W/2,y);
+
+    y+=48;
+    ctx.fillStyle="#897d6d";
+    ctx.font="400 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
+    wishLines.forEach(line=>{
+      ctx.fillText(line,W/2,y);
+      y+=44;
+    });
+
+    y+=24;
+    ctx.fillStyle="#a58c69";
+    ctx.font="700 36px -apple-system,sans-serif";
+    ctx.fillText("Keep Smiling ♡",W/2,y);
+
+    y+=62;
+    ctx.fillStyle="#9a8996";
+    ctx.font="500 19px -apple-system,sans-serif";
+    ctx.fillText("LITTLE U DENTAL OFFICE",W/2,y);
+    y+=30;
+    ctx.fillText("小宇宙牙醫診所",W/2,y);
+
+    // 裁切至實際內容高度並觸發下載
+    let finalH=y+52;
+    let outCanvas=document.createElement("canvas");
+    outCanvas.width=W;
+    outCanvas.height=finalH;
+    outCanvas.getContext("2d").drawImage(canvas,0,0,W,finalH,0,0,W,finalH);
+
     let safeFileName=rawName.replace(/[\\/:*?"<>|]/g,"_");
     let link=document.createElement("a");
     link.download=`${safeFileName}_矯正畢業紀念卡.png`;
-    link.href=canvas.toDataURL("image/png");
+    link.href=outCanvas.toDataURL("image/png");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }catch(err){
-    alert("產生圖片時發生錯誤，請稍後再試。");
+    alert("產生圖片時發生錯誤，請確認照片格式是否正常。");
     console.error(err);
   }finally{
-    document.body.removeChild(staging);
     btn.disabled=false;
     btn.textContent=origText;
   }
