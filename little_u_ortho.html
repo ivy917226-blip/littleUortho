@@ -86,7 +86,26 @@ function render(){let markup=page();$("previewMount").innerHTML=markup;$("patien
 function showAdmin(){$("adminView").style.display="block";$("patientView").style.display="none";$("adminTab").className="";$("patientTab").className="secondary";window.scrollTo(0,0)}
 function showPatient(){$("adminView").style.display="none";$("patientView").style.display="block";$("adminTab").className="secondary";$("patientTab").className="";render();window.scrollTo(0,0)}
 function resetDemo(){Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);Object.keys(photos).forEach(k=>photos[k]=null);document.querySelectorAll('input[type=file]').forEach(x=>x.value="");render()}
-function compressImage(file,cb){let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let maxW=1200,w=img.width,h=img.height;if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.88))};img.src=e.target.result};r.readAsDataURL(file)}
+
+function compressImage(file,cb){
+  let r=new FileReader();
+  r.onload=e=>{
+    let img=new Image();
+    img.onload=()=>{
+      let maxW=1200,w=img.width,h=img.height;
+      if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}
+      let c=document.createElement("canvas");
+      c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.88));
+    };
+    img.onerror=()=>{
+      alert("這張照片格式瀏覽器無法讀取（例如 iPhone 的 HEIC 檔），請先轉成 JPG 或 PNG 再上傳！");
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
 
 function loadImg(src){
   return new Promise(res=>{
@@ -112,7 +131,7 @@ function drawCoverPhoto(ctx,img,x,y,w,h,r,label){
   ctx.save();
   roundRectPath(ctx,x,y,w,h,r);
   ctx.clip();
-  if(img){
+  if(img && img.width>0){
     let ir=img.width/img.height,br=w/h,sx=0,sy=0,sw=img.width,sh=img.height;
     if(ir>br){sw=img.height*br;sx=(img.width-sw)/2}
     else{sh=img.width/br;sy=(img.height-sh)/2}
@@ -150,7 +169,6 @@ function wrapLines(ctx,text,maxW){
   return out;
 }
 
-// 100% 原生高畫質長圖繪製（免外部套件）
 async function downloadPatientPNG(){
   let btn=$("btnExportPng");
   let origText=btn.textContent;
@@ -174,16 +192,15 @@ async function downloadPatientPNG(){
     let tmp=document.createElement("canvas").getContext("2d");
     tmp.font="400 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     let wishLines=wrapLines(tmp,wishText,W-140);
-    let H=2420+wishLines.length*44;
+    let maxH=3200+wishLines.length*50;
 
     let canvas=document.createElement("canvas");
     canvas.width=W;
-    canvas.height=H;
+    canvas.height=maxH;
     let ctx=canvas.getContext("2d");
 
-    // 整體背景
     ctx.fillStyle="#faf7f2";
-    ctx.fillRect(0,0,W,H);
+    ctx.fillRect(0,0,W,maxH);
 
     // 頂部 Logo 與診所字樣
     ctx.save();
@@ -197,6 +214,7 @@ async function downloadPatientPNG(){
     ctx.restore();
 
     ctx.textAlign="right";
+    ctx.textBaseline="alphabetic";
     ctx.fillStyle="#9a8996";
     ctx.font="600 17px -apple-system,sans-serif";
     ctx.fillText("YOUR SMILE STORY",W-48,58);
@@ -297,12 +315,14 @@ async function downloadPatientPNG(){
 
     // 第三段：笑容對比卡片
     y+=48;
-    let cardH=820;
+    let gap=20,pw=(W-88-48-gap)/2,ph=Math.round(pw*1.25);
+    let cardH=325+ph;
     ctx.fillStyle="#f1ebf0";
     roundRectPath(ctx,44,y,W-88,cardH,26);
     ctx.fill();
 
     let cy=y+54;
+    ctx.textAlign="center";
     ctx.fillStyle="#ad9678";
     ctx.font="700 18px -apple-system,sans-serif";
     ctx.fillText("A NEW YOU",W/2,cy);
@@ -318,10 +338,12 @@ async function downloadPatientPNG(){
     ctx.fillText("同一個笑容，不同的美好時刻。",W/2,cy);
 
     cy+=34;
-    let gap=20,pw=(W-88-48-gap)/2,ph=Math.round(pw*1.25);
     let lx=68,rx=lx+pw+gap;
     drawCoverPhoto(ctx,imgBefore,lx,cy,pw,ph,20,"矯正前笑容照");
     drawCoverPhoto(ctx,imgAfter,rx,cy,pw,ph,20,"矯正後笑容照");
+
+    ctx.textAlign="center";
+    ctx.textBaseline="alphabetic";
 
     cy+=ph+32;
     ctx.fillStyle="#ad9678";
@@ -335,18 +357,19 @@ async function downloadPatientPNG(){
     ctx.fillText("矯正前",lx+pw/2,cy);
     ctx.fillText("矯正後",rx+pw/2,cy);
 
-    cy+=54;
+    cy+=52;
     ctx.fillStyle="#554b55";
     ctx.font="700 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     ctx.fillText("每個笑容，都有自己的故事。",W/2,cy);
 
-    cy+=40;
-    ctx.fillStyle="#897d6d";
+    cy+=38;
+    ctx.fillStyle="#897d83";
     ctx.font="400 23px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     ctx.fillText("而這一次，換你帶著全新的笑容，迎接更多美好。",W/2,cy);
 
     // 第四段：畢業形象照與結尾祝福
-    y+=cardH+66;
+    y+=cardH+64;
+    ctx.textAlign="center";
     ctx.fillStyle="#ad9678";
     ctx.font="700 18px -apple-system,sans-serif";
     ctx.fillText("THE BEST IS YET TO COME",W/2,y);
@@ -359,6 +382,9 @@ async function downloadPatientPNG(){
     y+=32;
     let gw=W-112,gh=Math.round(gw*0.75);
     drawCoverPhoto(ctx,imgPortrait,56,y,gw,gh,22,"畢業形象照");
+
+    ctx.textAlign="center";
+    ctx.textBaseline="alphabetic";
 
     y+=gh+64;
     ctx.fillStyle="#554b55";
@@ -385,8 +411,7 @@ async function downloadPatientPNG(){
     y+=30;
     ctx.fillText("小宇宙牙醫診所",W/2,y);
 
-    // 裁切至實際內容高度並觸發下載
-    let finalH=y+52;
+    let finalH=y+54;
     let outCanvas=document.createElement("canvas");
     outCanvas.width=W;
     outCanvas.height=finalH;
@@ -429,4 +454,3 @@ function downloadPatientHTML(){
 document.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener("change",e=>{let f=e.target.files[0],key=e.target.dataset.target;if(f){compressImage(f,dataUrl=>{photos[key]=dataUrl;render()})}}));
 render();showAdmin();
 </script>
-</body></html>
