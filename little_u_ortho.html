@@ -316,13 +316,14 @@ async function downloadPatientPNG(){
     // 第三段：笑容對比卡片
     y+=48;
     let gap=20,pw=(W-88-48-gap)/2,ph=Math.round(pw*1.25);
-    let cardH=325+ph;
+    let cardH=405+ph;
     ctx.fillStyle="#f1ebf0";
     roundRectPath(ctx,44,y,W-88,cardH,26);
     ctx.fill();
 
     let cy=y+54;
     ctx.textAlign="center";
+    ctx.textBaseline="alphabetic";
     ctx.fillStyle="#ad9678";
     ctx.font="700 18px -apple-system,sans-serif";
     ctx.fillText("A NEW YOU",W/2,cy);
@@ -345,25 +346,25 @@ async function downloadPatientPNG(){
     ctx.textAlign="center";
     ctx.textBaseline="alphabetic";
 
-    cy+=ph+32;
+    cy+=ph+36;
     ctx.fillStyle="#ad9678";
     ctx.font="700 18px -apple-system,sans-serif";
     ctx.fillText("BEFORE",lx+pw/2,cy);
     ctx.fillText("AFTER",rx+pw/2,cy);
 
-    cy+=30;
+    cy+=32;
     ctx.fillStyle="#887d83";
     ctx.font="400 22px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     ctx.fillText("矯正前",lx+pw/2,cy);
     ctx.fillText("矯正後",rx+pw/2,cy);
 
-    cy+=52;
+    cy+=56;
     ctx.fillStyle="#554b55";
     ctx.font="700 25px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     ctx.fillText("每個笑容，都有自己的故事。",W/2,cy);
 
-    cy+=38;
-    ctx.fillStyle="#897d83";
+    cy+=40;
+    ctx.fillStyle="#897d6d";
     ctx.font="400 23px -apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif";
     ctx.fillText("而這一次，換你帶著全新的笑容，迎接更多美好。",W/2,cy);
 
