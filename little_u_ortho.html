@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小宇宙牙醫診所｜矯正畢業紀念頁</title>
+<script src="https://cloudflare.com"></script>
 <style>
 :root{--ink:#554b55;--muted:#887d83;--mauve:#8d7c8c;--gold:#ad9678;--cream:#faf7f2;--paper:#fffdf9;--line:#e9e1e4;--lav:#f1ebf0}
 *{box-sizing:border-box}body{margin:0;background:#f2eff1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:999px;padding:11px 17px;background:var(--mauve);color:white;font-weight:600}button.secondary{background:#eee8ed;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--mauve);border:1px solid #cfc1ce}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:999px;padding:11px 17px;background:var(--mauve);color:white;font-weight:600;transition:opacity .2s}button:hover{opacity:.92}button:disabled{opacity:.6;cursor:wait}button.secondary{background:#eee8ed;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--mauve);border:1px solid #cfc1ce}
 .top{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}.brand svg,.brand img{width:48px;height:45px;object-fit:contain;flex-shrink:0}.brand small{display:block;letter-spacing:.12em;font-size:9px;color:var(--muted)}.brand b{font-size:14px;letter-spacing:.08em}
 .nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{font-size:13px;padding:9px 14px}
 .wrap{max-width:1120px;margin:24px auto;padding:0 16px}.notice{background:#f4eef3;border:1px solid #e4d9e3;color:#756775;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.65;margin-bottom:18px}
 .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 28px #4b35400b}.admin-grid{display:grid;grid-template-columns: minmax(280px,.9fr) minmax(320px,1.1fr);gap:18px}
 h1,h2,h3,p{margin-top:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}.sub{color:var(--muted);font-size:13px;line-height:1.7}.field{margin:14px 0}.field label{display:block;font-size:13px;color:#6f626c;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #e3dce2;background:#fffdfd;border-radius:11px;padding:11px 12px;color:var(--ink)}.field input[type=file]{font-size:12px}.field textarea{min-height:74px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview-shell{background:var(--cream);border-radius:18px;overflow:hidden;border:1px solid #eee7df}.preview-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee7df}.preview-head svg,.preview-head img{width:54px;height:50px;object-fit:contain;flex-shrink:0}.preview-content{max-width:620px;margin:auto;padding:22px 18px}.section{padding:25px 0;border-bottom:1px solid #eae1d8;text-align:center}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.hero-title{font-size:29px;line-height:1.4;margin:12px 0;color:#554b40}.quote{font-size:14px;color:#897d6d;line-height:2;margin:4px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:13px;background:#eee7e1}.photo.wide{aspect-ratio:5/4}.photo-placeholder{width:100%;aspect-ratio:4/5;border-radius:13px;background:linear-gradient(145deg,#eee8ed,#f5eee5);display:flex;align-items:center;justify-content:center;text-align:center;color:#9b8d97;font-size:12px;padding:12px}.wide-placeholder{aspect-ratio:5/4}.label{font-size:11px;letter-spacing:.12em;color:var(--gold);margin-top:8px}.days{font-size:40px;font-weight:700;letter-spacing:-.03em;color:#554b40;margin:8px 0}.smile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.closing{background:#f1ebf0;padding:24px 15px;border-radius:16px;margin-top:20px}.footer{text-align:center;padding:25px 10px;color:#9a8996;font-size:11px;letter-spacing:.1em}
-#patientView{display:none}.qrrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#faf7f2;border-radius:16px;padding:15px;margin-top:15px}.pill{display:inline-block;background:#f1ebf0;color:#796b78;border-radius:999px;padding:5px 10px;font-size:11px}
+#patientView{display:none}.qrrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#faf7f2;border-radius:16px;padding:15px;margin-top:15px;border:1px solid #ede4da}.pill{display:inline-block;background:#f1ebf0;color:#796b78;border-radius:999px;padding:5px 10px;font-size:11px}
 @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{flex:1}.wrap{margin:14px auto}.panel{padding:17px}.hero-title{font-size:25px}}
 </style>
 </head>
@@ -23,7 +24,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}.s
  <div class="nav"><button id="adminTab" onclick="showAdmin()">診所管理端</button><button class="secondary" id="patientTab" onclick="showPatient()">患者紀念頁預覽</button></div>
 </header>
 <main class="wrap">
-<div class="notice">免雲端離線版｜所有患者資料與照片皆僅在目前瀏覽器本機處理，不會上傳至任何雲端空間。填寫並上傳照片後，點擊下方「下載患者專屬紀念頁」即可產生獨立網頁檔，透過 LINE 傳送給患者永久收藏。</div>
+<div class="notice">免雲端離線版｜所有患者資料與照片皆僅在目前瀏覽器本機處理，不會上傳至任何雲端空間。填寫並上傳照片後，可直接匯出高畫質紀念長圖透過 LINE 傳送給患者。</div>
 <section id="adminView">
  <div class="admin-grid">
   <div class="panel">
@@ -35,24 +36,26 @@ h1,h2,h3,p{margin-top:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}.s
    </div>
    <div class="field"><label>畢業祝福（可自行修改）</label><textarea id="wish">願未來的每一天，你都能自在、自信地展露笑容。</textarea></div>
    <h3 style="margin:20px 0 8px">照片上傳</h3>
-   <p class="sub">選擇照片後系統會自動壓縮優化，方便透過 LINE 傳送給患者。</p>
-   <div class="field"><label>矯正前口內照</label><input type="file" accept="image/*" data-target="mouthBefore"></div>
-   <div class="field"><label>矯正後口內照</label><input type="file" accept="image/*" data-target="mouthAfter"></div>
+   <p class="sub">選擇照片後系統會自動壓縮優化，確保匯出清晰且不卡頓。</p>
    <div class="field"><label>矯正前笑容照</label><input type="file" accept="image/*" data-target="smileBefore"></div>
    <div class="field"><label>矯正後笑容照</label><input type="file" accept="image/*" data-target="smileAfter"></div>
    <div class="field"><label>畢業形象照</label><input type="file" accept="image/*" data-target="portrait"></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button onclick="showPatient()">預覽患者紀念頁</button><button class="secondary" onclick="resetDemo()">還原示範資料</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button onclick="showPatient()">全螢幕預覽紀念頁</button><button class="secondary" onclick="resetDemo()">還原示範資料</button></div>
+   
    <div class="qrrow">
      <div style="flex:1;min-width:200px">
-       <b>交付患者專屬紀念頁（免雲端）</b>
-       <p class="sub" style="margin:5px 0 12px">將文字與 5 張照片打包成單一獨立 HTML 檔案，直接透過診所 LINE 傳送給患者，點開即可看到專屬頁面（不會顯示管理後台）。</p>
-       <button style="width:100%;background:var(--gold)" onclick="downloadPatientHTML()">下載患者專屬紀念頁 (.html)</button>
+       <b>匯出交付給患者（免雲端）</b>
+       <p class="sub" style="margin:5px 0 12px">推薦使用「下載紀念長圖 (.png)」，透過診所 LINE 傳給患者後，iPhone 與 Android 皆可直接在聊天室點開並存入相簿。</p>
+       <div style="display:flex;flex-direction:column;gap:9px">
+         <button id="btnExportPng" style="width:100%;background:var(--gold)" onclick="downloadPatientPNG()">下載紀念長圖 (.png)｜LINE 傳送最推薦</button>
+         <button class="secondary" style="width:100%;font-size:13px" onclick="downloadPatientHTML()">下載互動網頁檔 (.html)</button>
+       </div>
      </div>
    </div>
   </div>
   <div class="panel">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">即時頁面預覽</h2><span class="pill">手機版樣式</span></div>
-   <p class="sub" style="margin:7px 0 15px">以下為患者開啟專屬連結／檔案後的完整頁面示意。</p>
+   <p class="sub" style="margin:7px 0 15px">以下為匯出長圖與患者瀏覽時的完整版面。</p>
    <div id="previewMount"></div>
   </div>
  </div>
@@ -85,7 +88,51 @@ function render(){let markup=page();$("previewMount").innerHTML=markup;$("patien
 function showAdmin(){$("adminView").style.display="block";$("patientView").style.display="none";$("adminTab").className="";$("patientTab").className="secondary";window.scrollTo(0,0)}
 function showPatient(){$("adminView").style.display="none";$("patientView").style.display="block";$("adminTab").className="secondary";$("patientTab").className="";render();window.scrollTo(0,0)}
 function resetDemo(){Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);Object.keys(photos).forEach(k=>photos[k]=null);document.querySelectorAll('input[type=file]').forEach(x=>x.value="");render()}
-function compressImage(file,cb){let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let maxW=1000,w=img.width,h=img.height;if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.82))};img.src=e.target.result};r.readAsDataURL(file)}
+function compressImage(file,cb){let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let maxW=1000,w=img.width,h=img.height;if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.85))};img.src=e.target.result};r.readAsDataURL(file)}
+
+// 匯出高畫質 PNG 長圖
+async function downloadPatientPNG(){
+  if(typeof html2canvas==="undefined"){alert("截圖元件載入中，請確認網路連線後再試一次！");return}
+  let btn=$("btnExportPng");
+  let origText=btn.textContent;
+  btn.disabled=true;
+  btn.textContent="正在產生高畫質長圖，請稍候...";
+
+  // 建立一個固定寬度 480px 的隱藏容器進行渲染，確保長圖比例像精美手機海報
+  let staging=document.createElement("div");
+  staging.style.cssText="position:fixed;left:-9999px;top:0;width:480px;background:#faf7f2;z-index:-1;";
+  staging.innerHTML=page();
+  let shell=staging.querySelector(".preview-shell");
+  if(shell){shell.style.borderRadius="0";shell.style.border="none";}
+  document.body.appendChild(staging);
+
+  try{
+    await new Promise(r=>setTimeout(r,150));
+    let canvas=await html2canvas(staging,{
+      scale:2,
+      useCORS:true,
+      backgroundColor:"#faf7f2",
+      logging:false
+    });
+    let rawName=($("patientName").value||"患者").trim();
+    let safeFileName=rawName.replace(/[\\/:*?"<>|]/g,"_");
+    let link=document.createElement("a");
+    link.download=`${safeFileName}_矯正畢業紀念卡.png`;
+    link.href=canvas.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }catch(err){
+    alert("產生圖片時發生錯誤，請稍後再試。");
+    console.error(err);
+  }finally{
+    document.body.removeChild(staging);
+    btn.disabled=false;
+    btn.textContent=origText;
+  }
+}
+
+// 匯出獨立 HTML 檔案
 function downloadPatientHTML(){
   let rawName=($("patientName").value||"患者").trim();
   let safeFileName=rawName.replace(/[\\/:*?"<>|]/g,"_");
@@ -102,6 +149,7 @@ function downloadPatientHTML(){
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
 ["patientName","startDate","endDate","wish"].forEach(k=>$(k).addEventListener("input",render));
 document.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener("change",e=>{let f=e.target.files[0],key=e.target.dataset.target;if(f){compressImage(f,dataUrl=>{photos[key]=dataUrl;render()})}}));
 render();showAdmin();
